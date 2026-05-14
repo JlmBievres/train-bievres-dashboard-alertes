@@ -49,24 +49,13 @@ HTML = """
       height: 100vh;
     }
 
-    /* Header */
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 0.3rem;
-      border-bottom: 0.5px solid #21262d;
-      flex-shrink: 0;
-    }
     .badge-ligne {
       display: inline-flex; align-items: center; justify-content: center;
-      width: 22px; height: 22px; border-radius: 50%;
+      width: 16px; height: 16px; border-radius: 50%;
       background: #185FA5; color: #E6F1FB;
-      font-weight: 500; font-size: 12px;
-      margin-right: 5px; vertical-align: middle;
+      font-weight: 700; font-size: 10px;
+      margin-right: 3px; vertical-align: middle;
     }
-    header h1 { font-size: 0.85rem; font-weight: 500; }
-    .update-time { font-size: 9px; color: #58a6ff; }
 
     /* Layout principal : trains × 2 + météo */
     .colonnes {
@@ -79,9 +68,12 @@ HTML = """
     }
 
     /* Trains */
-    .colonne-titre { border-radius: 3px; padding: 2px 5px; text-align: center; margin-bottom: 3px; font-size: 10px; font-weight: 500; }
+    .colonne-titre { border-radius: 3px; padding: 3px 6px; margin-bottom: 3px; font-weight: 500; }
     .titre-versailles { background: #0c447c; color: #B5D4F4; }
     .titre-massy      { background: #173404; color: #C0DD97; }
+    .ct-top { display: flex; align-items: center; justify-content: space-between; font-size: 9px; opacity: 0.8; margin-bottom: 1px; }
+    .ct-dest { font-size: 11px; font-weight: 600; }
+    .ct-time { font-size: 8px; opacity: 0.75; }
     .table-wrap { background: #161b22; border-radius: 4px; border: 0.5px solid #21262d; overflow: hidden; }
     .table-head { display: grid; grid-template-columns: 40px 1fr 50px; font-size: 8px; color: #555f6b; text-transform: uppercase; letter-spacing: 0.3px; padding: 2px 5px; background: #0d1117; border-bottom: 0.5px solid #21262d; }
     .train-row { display: grid; grid-template-columns: 40px 1fr 50px; padding: 3px 5px; border-bottom: 0.5px solid #21262d; align-items: center; line-height: 1.1; }
@@ -156,16 +148,14 @@ HTML = """
   </style>
 </head>
 <body>
-  <header>
-    <h1><span class="badge-ligne">V</span> Bièvres — Départs</h1>
-    <div class="update-time">{{ now }}</div>
-  </header>
-
   <div class="colonnes">
 
     <!-- Versailles -->
     <div>
-      <div class="colonne-titre titre-versailles">→ Versailles</div>
+      <div class="colonne-titre titre-versailles">
+        <div class="ct-top"><span><span class="badge-ligne">V</span> Bièvres Départs</span><span class="ct-time">{{ now }}</span></div>
+        <div class="ct-dest">→ Versailles</div>
+      </div>
       <div class="table-wrap">
         <div class="table-head"><span>Heure</span><span>Mission</span><span>Statut</span></div>
         {% if error %}<div class="error-msg">{{ error }}</div>
@@ -182,7 +172,10 @@ HTML = """
 
     <!-- Massy -->
     <div>
-      <div class="colonne-titre titre-massy">→ Massy</div>
+      <div class="colonne-titre titre-massy">
+        <div class="ct-top"><span><span class="badge-ligne">V</span> Bièvres Départs</span></div>
+        <div class="ct-dest">→ Massy</div>
+      </div>
       <div class="table-wrap">
         <div class="table-head"><span>Heure</span><span>Mission</span><span>Statut</span></div>
         {% if error %}<div class="error-msg">{{ error }}</div>
