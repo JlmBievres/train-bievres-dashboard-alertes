@@ -1,0 +1,28 @@
+	
+IDFM:monomodalStopPlace:43091
+
+C02711
+V
+
+
+curl -H "apiKey: JGikJhkZgGiep5LoI8CxInQIXbQgXpN7" \
+  "https://prim.iledefrance-mobilites.fr/marketplace/stop-monitoring?MonitoringRef=STIF:StopArea:SP:43091:"
+  
+  # ─── CONFIG ────────────────────────────────────────────────────────────────────
+IDFM_API_KEY = "JGikJhkZgGiep5LoI8CxInQIXbQgXpN7"
+
+
+source venv/bin/activate
+python3 -c "
+import requests, json
+
+API_KEY = 'JGikJhkZgGiep5LoI8CxInQIXbQgXpN7'
+url = 'https://prim.iledefrance-mobilites.fr/marketplace/stop-monitoring'
+params = {
+    'MonitoringRef': 'STIF:StopArea:SP:43091:',
+    'LineRef': 'STIF:Line::C02711:',
+}
+r = requests.get(url, headers={'apiKey': API_KEY}, params=params)
+print('Status:', r.status_code)
+print(json.dumps(r.json(), indent=2))
+"
