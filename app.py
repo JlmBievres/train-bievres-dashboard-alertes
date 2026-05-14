@@ -71,9 +71,9 @@ HTML = """
     .colonne-titre { border-radius: 3px; padding: 3px 6px; margin-bottom: 3px; font-weight: 500; }
     .titre-versailles { background: #0c447c; color: #B5D4F4; }
     .titre-massy      { background: #173404; color: #C0DD97; }
-    .ct-top { display: flex; align-items: center; justify-content: space-between; font-size: 9px; opacity: 0.8; margin-bottom: 1px; }
-    .ct-dest { font-size: 11px; font-weight: 600; }
-    .ct-time { font-size: 8px; opacity: 0.75; }
+    .ct-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; opacity: 0.85; margin-bottom: 2px; }
+    .ct-dest { font-size: 16px; font-weight: 700; }
+    .ct-time { font-size: 11px; opacity: 0.75; }
     .table-wrap { background: #161b22; border-radius: 4px; border: 0.5px solid #21262d; overflow: hidden; }
     .table-head { display: grid; grid-template-columns: 60px 1fr 68px; font-size: 11px; color: #555f6b; text-transform: uppercase; letter-spacing: 0.3px; padding: 4px 8px; background: #0d1117; border-bottom: 0.5px solid #21262d; }
     .train-row { display: grid; grid-template-columns: 60px 1fr 68px; padding: 7px 8px; border-bottom: 0.5px solid #21262d; align-items: center; line-height: 1.2; }
@@ -110,10 +110,10 @@ HTML = """
       gap: 3px;
       flex: 1;
     }
-    .frow { display: flex; align-items: center; gap: 5px; padding: 1px 0; }
-    .frow .ft    { font-size: 11px; color: #555f6b; width: 24px; flex-shrink: 0; }
-    .frow .fi    { font-size: 16px; line-height: 1; }
-    .frow .ftemp { font-size: 14px; font-weight: 600; }
+    .frow { display: flex; align-items: center; gap: 5px; padding: 2px 0; }
+    .frow .ft    { font-size: 13px; color: #555f6b; width: 26px; flex-shrink: 0; }
+    .frow .fi    { font-size: 20px; line-height: 1; }
+    .frow .ftemp { font-size: 22px; font-weight: 600; }
 
     /* Pluie dans l'heure — ligne colorée */
     .pluie-wrap {
