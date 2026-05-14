@@ -84,9 +84,19 @@ HTML = """
     .heure      { font-size: 22px; font-weight: 600; color: #e6edf3; }
     .mission    { font-size: 12px; color: #555f6b; }
     .retard-info { font-size: 12px; color: #BA7517; }
-    .statut-ok     { font-size: 22px; font-weight: 600; color: #3fb950; }
-    .statut-late   { font-size: 22px; font-weight: 600; color: #d29922; }
-    .statut-cancel { font-size: 18px; font-weight: 600; color: #f85149; }
+    .statut-ok, .statut-late, .statut-cancel {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 600;
+    }
+    .statut-ok     { color: #3fb950; }
+    .statut-late   { color: #d29922; }
+    .statut-cancel { color: #f85149; font-size: 15px; }
+    .dot {
+      display: inline-block; width: 12px; height: 12px;
+      border-radius: 50%; flex-shrink: 0;
+    }
+    .statut-ok   .dot { background: #3fb950; box-shadow: 0 0 7px #3fb95099; }
+    .statut-late .dot { background: #d29922; box-shadow: 0 0 7px #d2992299; }
+    .statut-cancel .dot { background: #f85149; box-shadow: 0 0 7px #f8514999; }
     .no-trains { padding: 0.5rem; text-align: center; color: #555f6b; font-size: 12px; }
     .error-msg { padding: 0.5rem; text-align: center; color: #f85149; font-size: 12px; }
 
@@ -163,7 +173,7 @@ HTML = """
         <div class="train-row {{ t.css }}">
           <div class="heure">{{ t.heure }}</div>
           <div><span class="mission">{{ t.mission }}</span>{% if t.retard_min > 0 and not t.cancelled %}<span class="retard-info"> → {{ t.heure_expected }}</span>{% endif %}</div>
-          <div>{% if t.cancelled %}<span class="statut-cancel">Supprimé</span>{% elif t.retard_min > 0 %}<span class="statut-late">+{{ t.retard_min }}m</span>{% else %}<span class="statut-ok">OK</span>{% endif %}</div>
+          <div>{% if t.cancelled %}<span class="statut-cancel"><span class="dot"></span>Supprimé</span>{% elif t.retard_min > 0 %}<span class="statut-late"><span class="dot"></span>+{{ t.retard_min }}m</span>{% else %}<span class="statut-ok"><span class="dot"></span>OK</span>{% endif %}</div>
         </div>
         {% endfor %}{% endif %}
       </div>
@@ -183,7 +193,7 @@ HTML = """
         <div class="train-row {{ t.css }}">
           <div class="heure">{{ t.heure }}</div>
           <div><span class="mission">{{ t.mission }}</span>{% if t.retard_min > 0 and not t.cancelled %}<span class="retard-info"> → {{ t.heure_expected }}</span>{% endif %}</div>
-          <div>{% if t.cancelled %}<span class="statut-cancel">Supprimé</span>{% elif t.retard_min > 0 %}<span class="statut-late">+{{ t.retard_min }}m</span>{% else %}<span class="statut-ok">OK</span>{% endif %}</div>
+          <div>{% if t.cancelled %}<span class="statut-cancel"><span class="dot"></span>Supprimé</span>{% elif t.retard_min > 0 %}<span class="statut-late"><span class="dot"></span>+{{ t.retard_min }}m</span>{% else %}<span class="statut-ok"><span class="dot"></span>OK</span>{% endif %}</div>
         </div>
         {% endfor %}{% endif %}
       </div>
