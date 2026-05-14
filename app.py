@@ -150,9 +150,9 @@ HTML = """
     /* Zone graphique */
     .pluie-chart {
       position: relative;
-      height: 52px;
+      height: 28px;
     }
-    /* Grille horizontale (3 niveaux) */
+    /* Grille horizontale */
     .pluie-grid {
       position: absolute;
       inset: 0;
@@ -161,22 +161,19 @@ HTML = """
       justify-content: space-between;
       pointer-events: none;
     }
-    .pluie-grid-line {
-      width: 100%;
-      border-top: 0.5px solid #21262d;
-    }
+    .pluie-grid-line { width: 100%; border-top: 0.5px solid #21262d; }
     /* Barres */
     .pluie-bars {
       position: absolute;
       bottom: 0; left: 0; right: 0;
-      height: 44px;
+      height: 24px;
       display: flex;
       align-items: flex-end;
-      gap: 1.5px;
+      gap: 1px;
     }
     .pluie-col { flex: 1; height: 100%; display: flex; align-items: flex-end; }
-    .pluie-bar { width: 100%; border-radius: 2px 2px 0 0; transition: height 0.3s; }
-    .rain-1 { height: 3px;  background: #21262d; }
+    .pluie-bar { width: 100%; border-radius: 1px 1px 0 0; }
+    .rain-1 { height: 2px;  background: #21262d; }
     .rain-2 { height: 35%;  background: #54aeff; }
     .rain-3 { height: 68%;  background: #1f6feb; }
     .rain-4 { height: 100%; background: #0d419d; }
@@ -185,32 +182,31 @@ HTML = """
     .pluie-now {
       position: absolute;
       left: 0; bottom: 0; top: 0;
-      width: 1.5px;
+      width: 1px;
       background: #e6edf3;
-      opacity: 0.5;
+      opacity: 0.4;
     }
 
     /* Axe temps */
     .pluie-axis {
       display: flex;
       justify-content: space-between;
-      font-size: 8px;
+      font-size: 7px;
       color: #555f6b;
-      margin-top: 3px;
-      padding: 0 1px;
+      margin-top: 2px;
     }
 
     /* Légende intensité */
     .pluie-legend {
       display: flex;
-      gap: 8px;
-      margin-top: 4px;
+      gap: 6px;
+      margin-top: 3px;
       justify-content: flex-end;
     }
-    .pluie-legend-item { display: flex; align-items: center; gap: 3px; font-size: 8px; color: #8b949e; }
-    .pluie-legend-dot  { width: 6px; height: 6px; border-radius: 1px; flex-shrink: 0; }
+    .pluie-legend-item { display: flex; align-items: center; gap: 2px; font-size: 7px; color: #8b949e; }
+    .pluie-legend-dot  { width: 5px; height: 5px; border-radius: 1px; flex-shrink: 0; }
 
-    .pluie-source { font-size: 7px; color: #555f6b; margin-top: 2px; }
+    .pluie-source { font-size: 7px; color: #555f6b; margin-top: 1px; }
   </style>
 </head>
 <body>
