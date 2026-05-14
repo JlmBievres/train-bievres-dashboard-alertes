@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from flask import Flask, render_template_string
 from train_monitor import get_prochains_passages
-from meteo import get_temperature_pac, get_previsions
+from meteo import get_temperature_pac, get_previsions, get_pluie_heure
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -125,6 +125,44 @@ HTML = """
     .slot .rain-ok  { font-size: 8px; color: #3fb950; }
     .slot .rain-mid { font-size: 8px; color: #d29922; }
     .slot .rain-hi  { font-size: 8px; color: #f85149; }
+
+    /* Pluie dans l'heure */
+    .pluie-section {
+      margin-top: 0.3rem;
+      background: #161b22;
+      border-radius: 4px;
+      border: 0.5px solid #21262d;
+      padding: 0.35rem 0.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .pluie-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pluie-titre { font-size: 9px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.3px; }
+    .pluie-msg { font-size: 12px; font-weight: 500; }
+    .pluie-ok  { color: #3fb950; }
+    .pluie-mid { color: #d29922; }
+    .pluie-hi  { color: #f85149; }
+    .pluie-timeline {
+      display: flex;
+      gap: 2px;
+      align-items: flex-end;
+      height: 18px;
+    }
+    .pluie-bar {
+      flex: 1;
+      border-radius: 2px;
+      min-height: 3px;
+    }
+    .pluie-bar-1 { background: #30363d; height: 3px; }
+    .pluie-bar-2 { background: #388bfd; height: 9px; }
+    .pluie-bar-3 { background: #1f6feb; height: 14px; }
+    .pluie-bar-4 { background: #f85149; height: 18px; }
+    .pluie-source { font-size: 8px; color: #555f6b; text-align: right; }
   </style>
 </head>
 <body>
@@ -207,6 +245,24 @@ HTML = """
     </div>
   </div>
 
+  {% if pluie %}
+  <div class="pluie-section">
+    <div class="pluie-header">
+      <span style="font-size:14px">{{ pluie.icon }}</span>
+      <span class="pluie-titre">Pluie dans l'heure</span>
+      <span class="pluie-msg {{ pluie.message_css }}">{{ pluie.message }}</span>
+    </div>
+    {% if pluie.slots %}
+    <div class="pluie-timeline">
+      {% for s in pluie.slots %}
+      <div class="pluie-bar pluie-bar-{{ s.rain }}" title="{{ s.mins }}min — {{ s.label }}"></div>
+      {% endfor %}
+    </div>
+    <div class="pluie-source">Météo France · radar temps réel</div>
+    {% endif %}
+  </div>
+  {% endif %}
+
 </body>
 </html>
 """
@@ -237,6 +293,7 @@ def index():
     massy      = []
     temp_pac   = "--"
     previsions = []
+    pluie      = None
     try:
         trains     = get_trains_cached()
         versailles = formater([t for t in trains if "Versailles" in t["destination"]])
@@ -253,10 +310,15 @@ def index():
         previsions = get_previsions()
     except:
         pass
+    try:
+        pluie = get_pluie_heure()
+    except:
+        pass
     return render_template_string(HTML,
         versailles=versailles, massy=massy,
         now=now, error=error,
-        temp_pac=temp_pac, previsions=previsions)
+        temp_pac=temp_pac, previsions=previsions,
+        pluie=pluie)
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=False)
