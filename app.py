@@ -75,20 +75,20 @@ HTML = """
     .ct-dest { font-size: 11px; font-weight: 600; }
     .ct-time { font-size: 8px; opacity: 0.75; }
     .table-wrap { background: #161b22; border-radius: 4px; border: 0.5px solid #21262d; overflow: hidden; }
-    .table-head { display: grid; grid-template-columns: 40px 1fr 50px; font-size: 8px; color: #555f6b; text-transform: uppercase; letter-spacing: 0.3px; padding: 2px 5px; background: #0d1117; border-bottom: 0.5px solid #21262d; }
-    .train-row { display: grid; grid-template-columns: 40px 1fr 50px; padding: 3px 5px; border-bottom: 0.5px solid #21262d; align-items: center; line-height: 1.1; }
+    .table-head { display: grid; grid-template-columns: 50px 1fr 58px; font-size: 9px; color: #555f6b; text-transform: uppercase; letter-spacing: 0.3px; padding: 3px 6px; background: #0d1117; border-bottom: 0.5px solid #21262d; }
+    .train-row { display: grid; grid-template-columns: 50px 1fr 58px; padding: 5px 6px; border-bottom: 0.5px solid #21262d; align-items: center; line-height: 1.2; }
     .train-row:last-child { border-bottom: none; }
     .train-ok       { background: transparent; }
     .train-late     { background: rgba(186,117,23,0.12); }
     .train-cancelled{ background: rgba(153,60,29,0.12); }
-    .heure      { font-size: 12px; font-weight: 500; color: #e6edf3; }
-    .mission    { font-size: 8px; color: #555f6b; }
-    .retard-info { font-size: 8px; color: #BA7517; }
-    .statut-ok     { font-size: 9px; font-weight: 500; color: #3fb950; }
-    .statut-late   { font-size: 9px; font-weight: 500; color: #d29922; }
-    .statut-cancel { font-size: 9px; font-weight: 500; color: #f85149; }
-    .no-trains { padding: 0.4rem; text-align: center; color: #555f6b; font-size: 9px; }
-    .error-msg { padding: 0.4rem; text-align: center; color: #f85149; font-size: 9px; }
+    .heure      { font-size: 17px; font-weight: 600; color: #e6edf3; }
+    .mission    { font-size: 10px; color: #555f6b; }
+    .retard-info { font-size: 10px; color: #BA7517; }
+    .statut-ok     { font-size: 12px; font-weight: 600; color: #3fb950; }
+    .statut-late   { font-size: 12px; font-weight: 600; color: #d29922; }
+    .statut-cancel { font-size: 11px; font-weight: 600; color: #f85149; }
+    .no-trains { padding: 0.5rem; text-align: center; color: #555f6b; font-size: 10px; }
+    .error-msg { padding: 0.5rem; text-align: center; color: #f85149; font-size: 10px; }
 
     /* Colonne météo (droite) */
     .col-meteo {
@@ -110,10 +110,10 @@ HTML = """
       gap: 3px;
       flex: 1;
     }
-    .frow { display: flex; align-items: center; gap: 3px; }
-    .frow .ft    { font-size: 8px; color: #555f6b; width: 18px; flex-shrink: 0; }
-    .frow .fi    { font-size: 11px; line-height: 1; }
-    .frow .ftemp { font-size: 9px; font-weight: 500; }
+    .frow { display: flex; align-items: center; gap: 4px; padding: 1px 0; }
+    .frow .ft    { font-size: 9px; color: #555f6b; width: 20px; flex-shrink: 0; }
+    .frow .fi    { font-size: 13px; line-height: 1; }
+    .frow .ftemp { font-size: 11px; font-weight: 600; }
 
     /* Pluie dans l'heure — ligne colorée */
     .pluie-wrap {
