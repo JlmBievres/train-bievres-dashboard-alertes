@@ -75,45 +75,45 @@ HTML = """
     .ct-dest { font-size: 11px; font-weight: 600; }
     .ct-time { font-size: 8px; opacity: 0.75; }
     .table-wrap { background: #161b22; border-radius: 4px; border: 0.5px solid #21262d; overflow: hidden; }
-    .table-head { display: grid; grid-template-columns: 50px 1fr 58px; font-size: 9px; color: #555f6b; text-transform: uppercase; letter-spacing: 0.3px; padding: 3px 6px; background: #0d1117; border-bottom: 0.5px solid #21262d; }
-    .train-row { display: grid; grid-template-columns: 50px 1fr 58px; padding: 5px 6px; border-bottom: 0.5px solid #21262d; align-items: center; line-height: 1.2; }
+    .table-head { display: grid; grid-template-columns: 60px 1fr 68px; font-size: 11px; color: #555f6b; text-transform: uppercase; letter-spacing: 0.3px; padding: 4px 8px; background: #0d1117; border-bottom: 0.5px solid #21262d; }
+    .train-row { display: grid; grid-template-columns: 60px 1fr 68px; padding: 7px 8px; border-bottom: 0.5px solid #21262d; align-items: center; line-height: 1.2; }
     .train-row:last-child { border-bottom: none; }
     .train-ok       { background: transparent; }
     .train-late     { background: rgba(186,117,23,0.12); }
     .train-cancelled{ background: rgba(153,60,29,0.12); }
-    .heure      { font-size: 17px; font-weight: 600; color: #e6edf3; }
-    .mission    { font-size: 10px; color: #555f6b; }
-    .retard-info { font-size: 10px; color: #BA7517; }
-    .statut-ok     { font-size: 12px; font-weight: 600; color: #3fb950; }
-    .statut-late   { font-size: 12px; font-weight: 600; color: #d29922; }
-    .statut-cancel { font-size: 11px; font-weight: 600; color: #f85149; }
-    .no-trains { padding: 0.5rem; text-align: center; color: #555f6b; font-size: 10px; }
-    .error-msg { padding: 0.5rem; text-align: center; color: #f85149; font-size: 10px; }
+    .heure      { font-size: 22px; font-weight: 600; color: #e6edf3; }
+    .mission    { font-size: 12px; color: #555f6b; }
+    .retard-info { font-size: 12px; color: #BA7517; }
+    .statut-ok     { font-size: 15px; font-weight: 600; color: #3fb950; }
+    .statut-late   { font-size: 15px; font-weight: 600; color: #d29922; }
+    .statut-cancel { font-size: 13px; font-weight: 600; color: #f85149; }
+    .no-trains { padding: 0.5rem; text-align: center; color: #555f6b; font-size: 12px; }
+    .error-msg { padding: 0.5rem; text-align: center; color: #f85149; font-size: 12px; }
 
     /* Colonne météo (droite) */
     .col-meteo {
       display: flex;
       flex-direction: column;
       gap: 3px;
-      width: 68px;
+      width: 100px;
     }
     .titre-meteo { background: #1a2535; color: #8bb8d4; }
-    .pac-val   { font-size: 18px; font-weight: 700; color: #e6edf3; line-height: 1; }
-    .pac-label { font-size: 8px; color: #8b949e; }
+    .pac-val   { font-size: 26px; font-weight: 700; color: #e6edf3; line-height: 1; }
+    .pac-label { font-size: 10px; color: #8b949e; }
     .forecast-card {
       background: #161b22;
       border-radius: 4px;
       border: 0.5px solid #21262d;
-      padding: 3px 5px;
+      padding: 4px 7px;
       display: flex;
       flex-direction: column;
       gap: 3px;
       flex: 1;
     }
-    .frow { display: flex; align-items: center; gap: 4px; padding: 1px 0; }
-    .frow .ft    { font-size: 9px; color: #555f6b; width: 20px; flex-shrink: 0; }
-    .frow .fi    { font-size: 13px; line-height: 1; }
-    .frow .ftemp { font-size: 11px; font-weight: 600; }
+    .frow { display: flex; align-items: center; gap: 5px; padding: 1px 0; }
+    .frow .ft    { font-size: 11px; color: #555f6b; width: 24px; flex-shrink: 0; }
+    .frow .fi    { font-size: 16px; line-height: 1; }
+    .frow .ftemp { font-size: 14px; font-weight: 600; }
 
     /* Pluie dans l'heure — ligne colorée */
     .pluie-wrap {
@@ -188,7 +188,7 @@ HTML = """
     <div class="col-meteo">
       <div class="colonne-titre titre-meteo">
         <div class="ct-top"><span>🌡️ Extérieur</span></div>
-        <div class="ct-dest" style="font-size:18px; letter-spacing:-0.5px;">{{ temp_pac }}°C</div>
+        <div class="ct-dest" style="font-size:26px; font-weight:700; letter-spacing:-1px; line-height:1.1;">{{ temp_pac }}°C</div>
       </div>
       <div class="forecast-card">
         {% for p in previsions %}
