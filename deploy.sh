@@ -11,7 +11,7 @@ rsync -av --exclude='venv/' --exclude='__pycache__/' --exclude='*.pyc' \
   ./ "$PI_USER@$PI_HOST:$PI_PATH/"
 
 echo "==> Redémarrage du service..."
-ssh "$PI_USER@$PI_HOST" "sudo systemctl restart train_bievres"
+ssh "$PI_USER@$PI_HOST" "sudo systemctl restart train-bievres"
 
 echo "==> Statut :"
-ssh "$PI_USER@$PI_HOST" "sudo systemctl status train_bievres --no-pager -l"
+ssh "$PI_USER@$PI_HOST" "sudo systemctl status train-bievres --no-pager -l"
