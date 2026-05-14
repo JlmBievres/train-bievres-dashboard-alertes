@@ -84,9 +84,9 @@ HTML = """
     .heure      { font-size: 22px; font-weight: 600; color: #e6edf3; }
     .mission    { font-size: 12px; color: #555f6b; }
     .retard-info { font-size: 12px; color: #BA7517; }
-    .statut-ok     { font-size: 15px; font-weight: 600; color: #3fb950; }
-    .statut-late   { font-size: 15px; font-weight: 600; color: #d29922; }
-    .statut-cancel { font-size: 13px; font-weight: 600; color: #f85149; }
+    .statut-ok     { font-size: 22px; font-weight: 600; color: #3fb950; }
+    .statut-late   { font-size: 22px; font-weight: 600; color: #d29922; }
+    .statut-cancel { font-size: 18px; font-weight: 600; color: #f85149; }
     .no-trains { padding: 0.5rem; text-align: center; color: #555f6b; font-size: 12px; }
     .error-msg { padding: 0.5rem; text-align: center; color: #f85149; font-size: 12px; }
 
@@ -107,7 +107,7 @@ HTML = """
       padding: 4px 7px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      justify-content: space-evenly;
       flex: 1;
     }
     .frow { display: flex; align-items: center; gap: 5px; padding: 2px 0; }
