@@ -131,14 +131,19 @@ HTML = """
     .pluie-ok    { color: #d29922; }
     .pluie-mid   { color: #54aeff; }
     .pluie-hi    { color: #f85149; }
-    .pluie-line  { display: flex; height: 8px; border-radius: 3px; overflow: hidden; gap: 1px; }
-    .pseg        { flex: 1; border-radius: 1px; }
+    .pluie-body  { display: flex; align-items: center; gap: 8px; }
+    .pluie-chart-wrap { flex: 1; }
+    .pluie-line  { display: flex; height: 16px; border-radius: 4px; overflow: hidden; gap: 1px; }
+    .pseg        { flex: 1; border-radius: 2px; }
     .rain-1      { background: #d29922; }
     .rain-2      { background: #54aeff; }
     .rain-3      { background: #1f6feb; }
     .rain-4      { background: #0d419d; }
-    .pluie-axis  { display: flex; justify-content: space-between; font-size: 7px; color: #555f6b; margin-top: 2px; }
+    .pluie-axis  { display: flex; justify-content: space-between; font-size: 8px; color: #555f6b; margin-top: 2px; }
     .pluie-source { font-size: 7px; color: #555f6b; text-align: right; margin-top: 1px; }
+    .pluie-legend { display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
+    .pluie-legend-item { display: flex; align-items: center; gap: 4px; font-size: 9px; color: #8b949e; white-space: nowrap; }
+    .pluie-legend-dot  { width: 10px; height: 6px; border-radius: 2px; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -210,10 +215,20 @@ HTML = """
       <span class="pluie-titre">{{ pluie.icon }} Pluie dans l'heure</span>
       <span class="pluie-msg {{ pluie.message_css }}">{{ pluie.message }}</span>
     </div>
-    <div class="pluie-line">
-      {% for s in pluie.slots %}<div class="pseg rain-{{ s.rain }}" title="+{{ s.mins }}min — {{ s.label }}"></div>{% endfor %}
+    <div class="pluie-body">
+      <div class="pluie-chart-wrap">
+        <div class="pluie-line">
+          {% for s in pluie.slots %}<div class="pseg rain-{{ s.rain }}" title="+{{ s.mins }}min — {{ s.label }}"></div>{% endfor %}
+        </div>
+        <div class="pluie-axis"><span>Mtn</span><span>+15</span><span>+30</span><span>+45</span><span>+60min</span></div>
+      </div>
+      <div class="pluie-legend">
+        <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#d29922"></div>Sec</div>
+        <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#54aeff"></div>Faible</div>
+        <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#1f6feb"></div>Modérée</div>
+        <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#0d419d"></div>Forte</div>
+      </div>
     </div>
-    <div class="pluie-axis"><span>Mtn</span><span>+15</span><span>+30</span><span>+45</span><span>+60min</span></div>
     <div class="pluie-source">Météo France · radar temps réel</div>
   </div>
   {% endif %}
