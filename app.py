@@ -95,17 +95,11 @@ HTML = """
       display: flex;
       flex-direction: column;
       gap: 3px;
-      width: 62px;
+      width: 68px;
     }
-    .pac-card {
-      background: #161b22;
-      border-radius: 4px;
-      border: 0.5px solid #21262d;
-      padding: 4px 5px;
-      text-align: center;
-    }
-    .pac-val   { font-size: 16px; font-weight: 600; color: #e6edf3; line-height: 1; }
-    .pac-label { font-size: 8px; color: #8b949e; margin-top: 1px; }
+    .titre-meteo { background: #1a2535; color: #8bb8d4; }
+    .pac-val   { font-size: 18px; font-weight: 700; color: #e6edf3; line-height: 1; }
+    .pac-label { font-size: 8px; color: #8b949e; }
     .forecast-card {
       background: #161b22;
       border-radius: 4px;
@@ -113,12 +107,12 @@ HTML = """
       padding: 3px 5px;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
       flex: 1;
     }
     .frow { display: flex; align-items: center; gap: 3px; }
-    .frow .ft  { font-size: 8px; color: #555f6b; width: 18px; flex-shrink: 0; }
-    .frow .fi  { font-size: 11px; line-height: 1; }
+    .frow .ft    { font-size: 8px; color: #555f6b; width: 18px; flex-shrink: 0; }
+    .frow .fi    { font-size: 11px; line-height: 1; }
     .frow .ftemp { font-size: 9px; font-weight: 500; }
 
     /* Pluie dans l'heure — ligne colorée */
@@ -192,9 +186,9 @@ HTML = """
 
     <!-- Météo (colonne droite) -->
     <div class="col-meteo">
-      <div class="pac-card">
-        <div class="pac-val">{{ temp_pac }}°</div>
-        <div class="pac-label">Ext. °C</div>
+      <div class="colonne-titre titre-meteo">
+        <div class="ct-top"><span>🌡️ Extérieur</span></div>
+        <div class="ct-dest" style="font-size:18px; letter-spacing:-0.5px;">{{ temp_pac }}°C</div>
       </div>
       <div class="forecast-card">
         {% for p in previsions %}
