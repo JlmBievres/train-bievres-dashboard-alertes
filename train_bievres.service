@@ -1,0 +1,13 @@
+[Unit]
+Description=Dashboard Ligne V Bièvres
+After=network.target
+
+[Service]
+User=jlmbievres
+WorkingDirectory=/home/jlmbievres/train_bievres
+ExecStart=/home/jlmbievres/train_bievres/venv/bin/python app.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
