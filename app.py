@@ -147,10 +147,16 @@ HTML = """
     .pluie-mid   { color: #54aeff; }
     .pluie-hi    { color: #f85149; }
 
-    /* Zone graphique */
+    /* Zone graphique + légende sur la même ligne */
+    .pluie-body {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
     .pluie-chart {
       position: relative;
-      height: 28px;
+      height: 36px;
+      flex: 1;
     }
     /* Grille horizontale */
     .pluie-grid {
@@ -166,16 +172,16 @@ HTML = """
     .pluie-bars {
       position: absolute;
       bottom: 0; left: 0; right: 0;
-      height: 24px;
+      height: 32px;
       display: flex;
       align-items: flex-end;
       gap: 1px;
     }
     .pluie-col { flex: 1; height: 100%; display: flex; align-items: flex-end; }
-    .pluie-bar { width: 100%; border-radius: 1px 1px 0 0; }
-    .rain-1 { height: 2px;  background: #d29922; }
-    .rain-2 { height: 35%;  background: #54aeff; }
-    .rain-3 { height: 68%;  background: #1f6feb; }
+    .pluie-bar { width: 100%; border-radius: 2px 2px 0 0; }
+    .rain-1 { height: 4px;  background: #d29922; }
+    .rain-2 { height: 40%;  background: #54aeff; }
+    .rain-3 { height: 72%;  background: #1f6feb; }
     .rain-4 { height: 100%; background: #0d419d; }
 
     /* Marqueur "Mtn" */
@@ -196,17 +202,18 @@ HTML = """
       margin-top: 2px;
     }
 
-    /* Légende intensité */
+    /* Légende intensité — colonne verticale à droite */
     .pluie-legend {
       display: flex;
-      gap: 6px;
-      margin-top: 3px;
-      justify-content: flex-end;
+      flex-direction: column;
+      gap: 3px;
+      flex-shrink: 0;
+      padding-bottom: 1px;
     }
-    .pluie-legend-item { display: flex; align-items: center; gap: 2px; font-size: 7px; color: #8b949e; }
-    .pluie-legend-dot  { width: 5px; height: 5px; border-radius: 1px; flex-shrink: 0; }
+    .pluie-legend-item { display: flex; align-items: center; gap: 3px; font-size: 7px; color: #8b949e; }
+    .pluie-legend-dot  { width: 8px; height: 4px; border-radius: 1px; flex-shrink: 0; }
 
-    .pluie-source { font-size: 7px; color: #555f6b; margin-top: 1px; }
+    .pluie-source { font-size: 7px; color: #555f6b; margin-top: 1px; text-align: right; }
   </style>
 </head>
 <body>
@@ -296,29 +303,31 @@ HTML = """
       <span class="pluie-msg {{ pluie.message_css }}">{{ pluie.message }}</span>
     </div>
     {% if pluie.slots %}
-    <div class="pluie-chart">
-      <div class="pluie-grid">
-        <div class="pluie-grid-line"></div>
-        <div class="pluie-grid-line"></div>
-        <div class="pluie-grid-line"></div>
-      </div>
-      <div class="pluie-bars">
-        <div class="pluie-now"></div>
-        {% for s in pluie.slots %}
-        <div class="pluie-col">
-          <div class="pluie-bar rain-{{ s.rain }}" title="+{{ s.mins }}min — {{ s.label }}"></div>
+    <div class="pluie-body">
+      <div class="pluie-chart">
+        <div class="pluie-grid">
+          <div class="pluie-grid-line"></div>
+          <div class="pluie-grid-line"></div>
+          <div class="pluie-grid-line"></div>
         </div>
-        {% endfor %}
+        <div class="pluie-bars">
+          <div class="pluie-now"></div>
+          {% for s in pluie.slots %}
+          <div class="pluie-col">
+            <div class="pluie-bar rain-{{ s.rain }}" title="+{{ s.mins }}min — {{ s.label }}"></div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="pluie-legend">
+        <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#d29922"></div>Sec</div>
+        <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#54aeff"></div>Faible</div>
+        <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#1f6feb"></div>Modérée</div>
+        <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#0d419d"></div>Forte</div>
       </div>
     </div>
     <div class="pluie-axis">
       <span>Mtn</span><span>+15</span><span>+30</span><span>+45</span><span>+60min</span>
-    </div>
-    <div class="pluie-legend">
-      <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#d29922"></div>Sec</div>
-      <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#54aeff"></div>Faible</div>
-      <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#1f6feb"></div>Modérée</div>
-      <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#0d419d"></div>Forte</div>
     </div>
     <div class="pluie-source">Météo France · radar temps réel</div>
     {% endif %}
