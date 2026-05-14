@@ -126,43 +126,91 @@ HTML = """
     .slot .rain-mid { font-size: 8px; color: #d29922; }
     .slot .rain-hi  { font-size: 8px; color: #f85149; }
 
-    /* Pluie dans l'heure */
+    /* Pluie dans l'heure — style Météo France */
     .pluie-section {
       margin-top: 0.3rem;
       background: #161b22;
       border-radius: 4px;
       border: 0.5px solid #21262d;
-      padding: 0.35rem 0.6rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
+      padding: 0.4rem 0.6rem 0.3rem;
+      flex-shrink: 0;
     }
     .pluie-header {
       display: flex;
-      align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.3rem;
     }
-    .pluie-titre { font-size: 9px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.3px; }
-    .pluie-msg { font-size: 12px; font-weight: 500; }
-    .pluie-ok  { color: #3fb950; }
-    .pluie-mid { color: #d29922; }
-    .pluie-hi  { color: #f85149; }
-    .pluie-timeline {
+    .pluie-titre { font-size: 9px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.4px; }
+    .pluie-msg   { font-size: 11px; font-weight: 600; }
+    .pluie-ok    { color: #3fb950; }
+    .pluie-mid   { color: #54aeff; }
+    .pluie-hi    { color: #f85149; }
+
+    /* Zone graphique */
+    .pluie-chart {
+      position: relative;
+      height: 52px;
+    }
+    /* Grille horizontale (3 niveaux) */
+    .pluie-grid {
+      position: absolute;
+      inset: 0;
       display: flex;
-      gap: 2px;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .pluie-grid-line {
+      width: 100%;
+      border-top: 0.5px solid #21262d;
+    }
+    /* Barres */
+    .pluie-bars {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 44px;
+      display: flex;
       align-items: flex-end;
-      height: 18px;
+      gap: 1.5px;
     }
-    .pluie-bar {
-      flex: 1;
-      border-radius: 2px;
-      min-height: 3px;
+    .pluie-col { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+    .pluie-bar { width: 100%; border-radius: 2px 2px 0 0; transition: height 0.3s; }
+    .rain-1 { height: 3px;  background: #21262d; }
+    .rain-2 { height: 35%;  background: #54aeff; }
+    .rain-3 { height: 68%;  background: #1f6feb; }
+    .rain-4 { height: 100%; background: #0d419d; }
+
+    /* Marqueur "Mtn" */
+    .pluie-now {
+      position: absolute;
+      left: 0; bottom: 0; top: 0;
+      width: 1.5px;
+      background: #e6edf3;
+      opacity: 0.5;
     }
-    .pluie-bar-1 { background: #30363d; height: 3px; }
-    .pluie-bar-2 { background: #388bfd; height: 9px; }
-    .pluie-bar-3 { background: #1f6feb; height: 14px; }
-    .pluie-bar-4 { background: #f85149; height: 18px; }
-    .pluie-source { font-size: 8px; color: #555f6b; text-align: right; }
+
+    /* Axe temps */
+    .pluie-axis {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8px;
+      color: #555f6b;
+      margin-top: 3px;
+      padding: 0 1px;
+    }
+
+    /* Légende intensité */
+    .pluie-legend {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+      justify-content: flex-end;
+    }
+    .pluie-legend-item { display: flex; align-items: center; gap: 3px; font-size: 8px; color: #8b949e; }
+    .pluie-legend-dot  { width: 6px; height: 6px; border-radius: 1px; flex-shrink: 0; }
+
+    .pluie-source { font-size: 7px; color: #555f6b; margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -248,15 +296,33 @@ HTML = """
   {% if pluie %}
   <div class="pluie-section">
     <div class="pluie-header">
-      <span style="font-size:14px">{{ pluie.icon }}</span>
-      <span class="pluie-titre">Pluie dans l'heure</span>
+      <span class="pluie-titre">{{ pluie.icon }} Pluie dans l'heure</span>
       <span class="pluie-msg {{ pluie.message_css }}">{{ pluie.message }}</span>
     </div>
     {% if pluie.slots %}
-    <div class="pluie-timeline">
-      {% for s in pluie.slots %}
-      <div class="pluie-bar pluie-bar-{{ s.rain }}" title="{{ s.mins }}min — {{ s.label }}"></div>
-      {% endfor %}
+    <div class="pluie-chart">
+      <div class="pluie-grid">
+        <div class="pluie-grid-line"></div>
+        <div class="pluie-grid-line"></div>
+        <div class="pluie-grid-line"></div>
+      </div>
+      <div class="pluie-bars">
+        <div class="pluie-now"></div>
+        {% for s in pluie.slots %}
+        <div class="pluie-col">
+          <div class="pluie-bar rain-{{ s.rain }}" title="+{{ s.mins }}min — {{ s.label }}"></div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="pluie-axis">
+      <span>Mtn</span><span>+15</span><span>+30</span><span>+45</span><span>+60min</span>
+    </div>
+    <div class="pluie-legend">
+      <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#21262d"></div>Sec</div>
+      <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#54aeff"></div>Faible</div>
+      <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#1f6feb"></div>Modérée</div>
+      <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#0d419d"></div>Forte</div>
     </div>
     <div class="pluie-source">Météo France · radar temps réel</div>
     {% endif %}
