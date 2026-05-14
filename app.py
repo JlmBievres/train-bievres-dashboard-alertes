@@ -173,7 +173,7 @@ HTML = """
     }
     .pluie-col { flex: 1; height: 100%; display: flex; align-items: flex-end; }
     .pluie-bar { width: 100%; border-radius: 1px 1px 0 0; }
-    .rain-1 { height: 2px;  background: #21262d; }
+    .rain-1 { height: 2px;  background: #d29922; }
     .rain-2 { height: 35%;  background: #54aeff; }
     .rain-3 { height: 68%;  background: #1f6feb; }
     .rain-4 { height: 100%; background: #0d419d; }
@@ -315,7 +315,7 @@ HTML = """
       <span>Mtn</span><span>+15</span><span>+30</span><span>+45</span><span>+60min</span>
     </div>
     <div class="pluie-legend">
-      <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#21262d"></div>Sec</div>
+      <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#d29922"></div>Sec</div>
       <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#54aeff"></div>Faible</div>
       <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#1f6feb"></div>Modérée</div>
       <div class="pluie-legend-item"><div class="pluie-legend-dot" style="background:#0d419d"></div>Forte</div>
