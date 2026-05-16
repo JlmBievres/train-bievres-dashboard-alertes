@@ -113,20 +113,30 @@ def alerte_matin():
     elif retards: lignes.append(f"RETARD: {len(retards)} train(s)")
     else:         lignes.append("Trafic normal")
 
-    lignes.append("")
-    lignes.append("Prochains trains -> Versailles :")
-
-    if not trains:
-        lignes.append("  Aucun train trouve")
-    else:
-        for t in trains[:5]:
+    def formater_trains(dest_trains):
+        if not dest_trains:
+            return ["  Aucun train"]
+        result = []
+        for t in dest_trains[:4]:
             h = t["expected"] or t["aimed"]
             heure = h.strftime("%H:%M") if h else "--:--"
             if t["cancelled"]:        statut = "SUPPRIME"
             elif t["retard_min"] > 0: statut = f"+{t['retard_min']} min"
             else:                     statut = "a l'heure"
             mission = f" [{t['mission']}]" if t["mission"] else ""
-            lignes.append(f"  {heure}{mission}  {statut}")
+            result.append(f"  {heure}{mission}  {statut}")
+        return result
+
+    versailles = [t for t in trains if "Versailles" in t["destination"]]
+    massy      = [t for t in trains if "Massy"      in t["destination"]]
+
+    lignes.append("")
+    lignes.append("-> Versailles :")
+    lignes.extend(formater_trains(versailles))
+
+    lignes.append("")
+    lignes.append("-> Massy :")
+    lignes.extend(formater_trains(massy))
 
     envoyer_alerte(
         titre=f"Ligne V - {now}",
