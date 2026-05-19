@@ -75,17 +75,21 @@ HTML = """
     .ct-dest { font-size: 16px; font-weight: 700; }
     .ct-time { font-size: 11px; opacity: 0.75; }
     .table-wrap { background: #161b22; border-radius: 4px; border: 0.5px solid #21262d; overflow: hidden; }
-    .table-head { display: grid; grid-template-columns: 60px 1fr 68px; font-size: 11px; color: #555f6b; text-transform: uppercase; letter-spacing: 0.3px; padding: 4px 8px; background: #0d1117; border-bottom: 0.5px solid #21262d; }
-    .train-row { display: grid; grid-template-columns: 60px 1fr 68px; padding: 7px 8px; border-bottom: 0.5px solid #21262d; align-items: center; line-height: 1.2; }
+    .table-head { display: grid; grid-template-columns: 60px 0.6fr 72px 68px; font-size: 11px; color: #555f6b; text-transform: uppercase; letter-spacing: 0.3px; padding: 4px 8px; background: #0d1117; border-bottom: 0.5px solid #21262d; }
+    .train-row { display: grid; grid-template-columns: 60px 0.6fr 72px 68px; padding: 7px 8px; border-bottom: 0.5px solid #21262d; align-items: center; line-height: 1.2; }
     .train-row:last-child { border-bottom: none; }
     .train-ok       { background: transparent; }
     .train-late     { background: rgba(186,117,23,0.12); }
     .train-cancelled{ background: rgba(153,60,29,0.12); }
     .heure      { font-size: 22px; font-weight: 600; color: #e6edf3; }
+    .duree      { font-size: 22px; font-weight: 600; white-space: nowrap; text-align: center; }
+    .cd-green   { color: #3fb950; }
+    .cd-orange  { color: #d29922; }
+    .cd-red     { color: #f85149; }
     .mission    { font-size: 12px; color: #555f6b; }
     .retard-info { font-size: 12px; color: #BA7517; }
     .statut-ok, .statut-late, .statut-cancel {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 600;
+      display: flex; align-items: center; justify-content: flex-end; gap: 6px; font-size: 18px; font-weight: 600;
     }
     .statut-ok     { color: #3fb950; }
     .statut-late   { color: #d29922; }
@@ -166,13 +170,14 @@ HTML = """
         <div class="ct-dest">→ Versailles</div>
       </div>
       <div class="table-wrap">
-        <div class="table-head"><span>Heure</span><span>Mission</span><span>Statut</span></div>
+        <div class="table-head"><span>Heure</span><span>Train</span><span style="text-align:center">Dans</span><span style="text-align:right">Statut</span></div>
         {% if error %}<div class="error-msg">{{ error }}</div>
         {% elif not versailles %}<div class="no-trains">Aucun train</div>
         {% else %}{% for t in versailles %}
-        <div class="train-row {{ t.css }}">
+        <div class="train-row {{ t.css }}"{% if t.depart_reel %} data-depart="{{ t.depart_reel }}"{% endif %}>
           <div class="heure">{{ t.heure }}</div>
           <div><span class="mission">{{ t.mission }}</span>{% if t.retard_min > 0 and not t.cancelled %}<span class="retard-info"> → {{ t.heure_expected }}</span>{% endif %}</div>
+          <div class="duree">{% if not t.cancelled %}<span class="countdown"></span>{% endif %}</div>
           <div>{% if t.cancelled %}<span class="statut-cancel"><span class="dot"></span>Supprimé</span>{% elif t.retard_min > 0 %}<span class="statut-late"><span class="dot"></span>+{{ t.retard_min }}m</span>{% else %}<span class="statut-ok"><span class="dot"></span>OK</span>{% endif %}</div>
         </div>
         {% endfor %}{% endif %}
@@ -186,13 +191,14 @@ HTML = """
         <div class="ct-dest">→ Massy</div>
       </div>
       <div class="table-wrap">
-        <div class="table-head"><span>Heure</span><span>Mission</span><span>Statut</span></div>
+        <div class="table-head"><span>Heure</span><span>Train</span><span style="text-align:center">Dans</span><span style="text-align:right">Statut</span></div>
         {% if error %}<div class="error-msg">{{ error }}</div>
         {% elif not massy %}<div class="no-trains">Aucun train</div>
         {% else %}{% for t in massy %}
-        <div class="train-row {{ t.css }}">
+        <div class="train-row {{ t.css }}"{% if t.depart_reel %} data-depart="{{ t.depart_reel }}"{% endif %}>
           <div class="heure">{{ t.heure }}</div>
           <div><span class="mission">{{ t.mission }}</span>{% if t.retard_min > 0 and not t.cancelled %}<span class="retard-info"> → {{ t.heure_expected }}</span>{% endif %}</div>
+          <div class="duree">{% if not t.cancelled %}<span class="countdown"></span>{% endif %}</div>
           <div>{% if t.cancelled %}<span class="statut-cancel"><span class="dot"></span>Supprimé</span>{% elif t.retard_min > 0 %}<span class="statut-late"><span class="dot"></span>+{{ t.retard_min }}m</span>{% else %}<span class="statut-ok"><span class="dot"></span>OK</span>{% endif %}</div>
         </div>
         {% endfor %}{% endif %}
@@ -243,6 +249,37 @@ HTML = """
   </div>
   {% endif %}
 
+  <script>
+  function updateCountdowns() {
+    var now = new Date();
+    document.querySelectorAll('[data-depart]').forEach(function(row) {
+      var parts = row.dataset.depart.split(':');
+      var dep = new Date(now);
+      dep.setHours(parseInt(parts[0], 10), parseInt(parts[1], 10), 0, 0);
+      var diffMin = Math.ceil((dep - now) / 60000);
+      var el = row.querySelector('.countdown');
+      if (!el) return;
+      el.className = 'countdown';
+      if (diffMin < -3) {
+        el.textContent = '';
+      } else if (diffMin <= 1) {
+        el.textContent = 'à quai';
+        el.classList.add('cd-red');
+      } else if (diffMin <= 5) {
+        el.textContent = diffMin + ' min';
+        el.classList.add('cd-red');
+      } else if (diffMin <= 10) {
+        el.textContent = diffMin + ' min';
+        el.classList.add('cd-orange');
+      } else {
+        el.textContent = diffMin + ' min';
+        el.classList.add('cd-green');
+      }
+    });
+  }
+  updateCountdowns();
+  setInterval(updateCountdowns, 60000);
+  </script>
 </body>
 </html>
 """
@@ -255,6 +292,10 @@ def formater(trains):
         if t["cancelled"]:        css = "train-cancelled"
         elif t["retard_min"] > 0: css = "train-late"
         else:                     css = "train-ok"
+        if not t["cancelled"]:
+            depart_reel = heure_expected if t["retard_min"] > 0 else heure_aimed
+        else:
+            depart_reel = ""
         result.append({
             "heure":          heure_aimed,
             "heure_expected": heure_expected,
@@ -262,6 +303,7 @@ def formater(trains):
             "retard_min":     t["retard_min"],
             "mission":        t["mission"],
             "css":            css,
+            "depart_reel":    depart_reel,
         })
     return result
 
