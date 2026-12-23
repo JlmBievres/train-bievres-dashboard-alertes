@@ -22,3 +22,9 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Réglages et état des alertes (propres au Pi, ne pas écraser au déploiement)
+config.json
+state.json
+.config-*.tmp
+*.bak

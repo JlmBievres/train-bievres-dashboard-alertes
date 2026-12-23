@@ -47,12 +47,12 @@ ssh jlmbievres@192.168.0.46 "journalctl -u train-bievres -f"
 
 ## Architecture
 
-Tout le code applicatif tient en 3 fichiers :
+Code applicatif (voir aussi les fichiers d'alertes ci-dessous) :
 
 | Fichier | Rôle |
 |---|---|
 | `app.py` | Flask + HTML/CSS/JS inline, logique de présentation, cache trains 120 s |
-| `train_monitor.py` | Appel API IDFM (PRIM), parsing des horaires, envoi WhatsApp via CallMeBot |
+| `train_monitor.py` | Appel API IDFM (PRIM), parsing des horaires, alertes ntfy |
 | `meteo.py` | Température via Home Assistant, prévisions Open-Meteo, radar pluie Météo France |
 
 ### Flux de données
@@ -88,13 +88,21 @@ Chaque `.train-row` porte un attribut `data-depart="HH:MM"` (heure réelle : `he
 - Prévisions météo (Open-Meteo) : 600 s
 - Radar pluie (Météo France) : 60 s
 
-### Alertes WhatsApp
+### Alertes ntfy (remplace WhatsApp/CallMeBot)
 
-`train_monitor.py` peut envoyer une alerte matin via CallMeBot :
-```bash
-python train_monitor.py --alerte
-# Sans argument : affiche le tableau dans le terminal
+Les alertes du matin passent par ntfy (publication JSON UTF-8, priorité 4 par défaut). Réglages dans `config.json` (créé automatiquement, non commité), modifiables via la page `http://192.168.0.46:5000/reglages` : interrupteur général, périodes de congés (alertes en pause, reprise le lendemain du dernier jour), horaires, jours, mode « toujours » ou « seulement perturbations », topic ntfy.
+
+| Fichier | Rôle |
+|---|---|
+| `settings.py` | Lecture/écriture de `config.json`, règles (jour, heure, congés), envoi ntfy |
+| `reglages.py` | Blueprint Flask `/reglages` |
+| `train_monitor.py` | `--tick` (cron chaque minute), `--maintenant`, `--test`, `--statut` |
+
+Cron sur le Pi (remplace les anciennes lignes `--alerte`) :
 ```
+* * * * * /home/jlmbievres/train_bievres/venv/bin/python /home/jlmbievres/train_bievres/train_monitor.py --tick >> /home/jlmbievres/train_bievres/cron.log 2>&1
+```
+`--tick` n'appelle l'API IDFM que lorsqu'une alerte doit réellement partir (le quota de 1000 appels/jour n'est pas entamé). `deploy.sh` n'écrase jamais `config.json` ni `state.json`.
 
 ## Points d'attention
 

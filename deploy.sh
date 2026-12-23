@@ -7,7 +7,7 @@ PI_PATH="/home/jlmbievres/train_bievres"
 
 echo "==> Envoi des fichiers..."
 rsync -av --exclude='venv/' --exclude='__pycache__/' --exclude='*.pyc' \
-  --exclude='.git/' --exclude='secrets.py' --exclude='app old.py' \
+  --exclude='.git/' --exclude='secrets.py' --exclude='config.json' --exclude='state.json' --exclude='app old.py' \
   ./ "$PI_USER@$PI_HOST:$PI_PATH/"
 
 echo "==> Redémarrage du service..."

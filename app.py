@@ -5,11 +5,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from flask import Flask, render_template_string
 from train_monitor import get_prochains_passages
+import settings
+from reglages import bp as reglages_bp
 from meteo import get_temperature_pac, get_previsions, get_pluie_heure
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
 app = Flask(__name__)
+app.register_blueprint(reglages_bp)
 TZ = ZoneInfo("Europe/Paris")
 
 _cache = {"trains": [], "timestamp": 0}
@@ -166,7 +169,7 @@ HTML = """
     <!-- Versailles -->
     <div>
       <div class="colonne-titre titre-versailles">
-        <div class="ct-top"><span><span class="badge-ligne">V</span> Bièvres Départs</span><span class="ct-time">{{ now }}</span></div>
+        <div class="ct-top"><span><span class="badge-ligne">V</span> Bièvres Départs</span><span class="ct-time">{{ now }}{% if pause_txt %} · <span style="color:#d29922">{{ pause_txt }}</span>{% endif %}</span></div>
         <div class="ct-dest">→ Versailles</div>
       </div>
       <div class="table-wrap">
@@ -316,6 +319,13 @@ def index():
     temp_pac   = "--"
     previsions = []
     pluie      = None
+    pause_txt = ""
+    try:
+        st = settings.statut(settings.charger(), datetime.now(TZ))
+        if st["etat"] != "actif":
+            pause_txt = "🔕 " + st["court"]
+    except Exception:
+        pass
     try:
         trains     = get_trains_cached()
         versailles = formater([t for t in trains if "Versailles" in t["destination"]])
@@ -340,7 +350,7 @@ def index():
         versailles=versailles, massy=massy,
         now=now, error=error,
         temp_pac=temp_pac, previsions=previsions,
-        pluie=pluie)
+        pluie=pluie, pause_txt=pause_txt)
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=False)
